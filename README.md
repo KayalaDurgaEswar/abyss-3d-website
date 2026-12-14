@@ -2,6 +2,10 @@
 
 A scroll-driven, real-time WebGL experience. Scroll down and you sink from the sunlit surface to the bottom of the **Challenger Deep**, the deepest point on Earth. Every frame is rendered live on your GPU: no videos and no image sequences.
 
+### 🌊 Live demo: **[abyss-3d-flame.vercel.app](https://abyss-3d-flame.vercel.app)**
+
+Best on a desktop browser with a decent GPU. Scroll slowly, click to send a sonar ping, and switch on the Hydrophone for sound.
+
 ![The eye at the bottom](screenshots/05-the-eye.jpg)
 
 > 👉 **Want to build your own?** The exact prompt is in **[PROMPT.md](PROMPT.md)**. Paste it into an AI coding agent.
