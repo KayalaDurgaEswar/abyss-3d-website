@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ABYSS — A dive to 10,935 metres</title>
+    <meta name="description" content="A real-time WebGL descent through the five zones of the ocean, from the sunlit surface to the bottom of the Mariana Trench." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='6' fill='%232ff5ff'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="is-loading">
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <!-- Loader -->
+    <div class="loader" aria-hidden="true">
+      <div class="loader__sonar"><i></i><i></i><i></i></div>
+      <div class="loader__center">
+        <p class="mono loader__kicker">Expedition 01 · Challenger Deep</p>
+        <div class="loader__word"><span>A</span><span>B</span><span>Y</span><span>S</span><span>S</span></div>
+        <p class="mono loader__status"><span class="js-status">Pressurising hull</span> · <span class="js-count">000</span>%</p>
+      </div>
+    </div>
+
+    <!-- Cursor -->
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__ring"><span class="cursor__label mono"></span></div>
+      <div class="cursor__dot"></div>
+    </div>
+    <div class="pings" aria-hidden="true"></div>
+
+    <!-- Chrome -->
+    <header class="nav">
+      <a class="nav__logo" href="#sunlight" data-goto="0" data-cursor="Surface">ABYSS<small class="mono">Exp. 01</small></a>
+      <div class="nav__zone mono"><span class="nav__clip"><span class="js-zone">Sunlight Zone</span></span><span class="nav__dot"></span><span class="nav__clip nav__latin"><span class="js-latin">Epipelagic</span></span></div>
+      <button class="nav__sound mono" type="button" data-cursor="Listen" aria-pressed="false">
+        <span class="wave"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="js-sound-label">Hydrophone off</span>
+      </button>
+    </header>
+
+    <aside class="gauge" aria-hidden="true">
+      <div class="gauge__readout">
+        <span class="gauge__num js-depth">0</span><span class="gauge__unit mono">m</span>
+      </div>
+      <div class="gauge__window">
+        <div class="gauge__tape js-tape"></div>
+        <div class="gauge__marker"></div>
+      </div>
+    </aside>
+
+    <div class="hud mono" aria-hidden="true">
+      <div class="hud__row"><span>Pressure</span><b class="js-pressure">1.0 atm</b></div>
+      <div class="hud__row"><span>Temp</span><b class="js-temp">24.0 °C</b></div>
+      <div class="hud__row"><span>Daylight</span><b class="js-light">100 %</b></div>
+      <div class="hud__row"><span>Fish</span><b class="js-fish">—</b></div>
+      <div class="hud__row"><span>FPS</span><b class="js-fps">60</b></div>
+    </div>
+
+    <p class="hint mono" aria-live="polite"><span class="js-hint">Scroll to dive</span></p>
+    <p class="whisper" aria-hidden="true">Something is breathing.</p>
+
+    <main class="scroll">
+      <!-- 0 · SUNLIGHT -->
+      <section class="ch ch--hero" id="sunlight" data-ch="0">
+        <div class="ch__inner">
+          <div class="hero">
+            <p class="hero__kicker mono" data-fade>Expedition 01 &nbsp;·&nbsp; 11°22′N 142°35′E</p>
+            <h1 class="hero__title">
+              <span class="line" data-split>Into the</span>
+              <span class="line line--2" data-split><em>deep.</em></span>
+            </h1>
+            <div class="hero__foot">
+              <p class="hero__lede" data-fade>
+                Ten thousand nine hundred and thirty-five metres of water lie beneath you.
+                Everything here is simulated live on your GPU — including a million fish. Take a breath.
+              </p>
+              <div class="hero__scroll mono" data-fade><span class="hero__line"><i></i></span>Scroll to dive</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1 · TWILIGHT -->
+      <section class="ch" id="twilight" data-ch="1">
+        <div class="ch__inner ch__inner--left">
+          <div class="panel">
+            <p class="panel__meta mono" data-fade><span class="panel__num">02</span><span class="panel__rule"></span>Twilight Zone · 200–1,000 m</p>
+            <h2 class="panel__title" data-split>A million lives, <em>one mind.</em></h2>
+            <p class="panel__body" data-fade>
+              Every fish here is steered by your graphics card, every frame. They circle, drift with the
+              current and scatter from the whale. Reach into the school with your cursor — they'll part around your hand.
+            </p>
+            <ul class="stats" data-fade>
+              <li><b class="js-fish-stat">1,048,576</b><span>fish, simulated live</span></li>
+              <li><b data-count="34">0</b><span>metre whale, procedural</span></li>
+              <li><b data-count="0">0</b><span>pre-recorded frames</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · MIDNIGHT -->
+      <section class="ch" id="midnight" data-ch="2">
+        <div class="ch__inner ch__inner--right">
+          <div class="panel">
+            <p class="panel__meta mono" data-fade><span class="panel__num">03</span><span class="panel__rule"></span>Midnight Zone · 1,000–4,000 m</p>
+            <h2 class="panel__title" data-split>Down here, light is <em>a language.</em></h2>
+            <p class="panel__body" data-fade>
+              Sunlight has never reached this deep. Your cursor is now a torch. Most of the animals here make
+              their own light — to hunt, to hide, to find each other. Click anywhere to send a sonar ping.
+            </p>
+            <ul class="stats" data-fade>
+              <li><b>3 in 4</b><span>animals here make light</span></li>
+              <li><b data-count="0">0</b><span>% sunlight</span></li>
+              <li><b data-count="4">0</b><span>°C, all year round</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · ABYSS -->
+      <section class="ch" id="abyssal" data-ch="3">
+        <div class="ch__inner ch__inner--left">
+          <div class="panel">
+            <p class="panel__meta mono" data-fade><span class="panel__num">04</span><span class="panel__rule"></span>Abyssal Zone · 4,000–6,000 m</p>
+            <h2 class="panel__title" data-split>Fire at the <em>bottom of the sea.</em></h2>
+            <p class="panel__body" data-fade>
+              Black smokers breathe out mineral water hot enough to melt lead, kept from boiling by the weight of
+              the ocean above. Here, life runs on chemistry instead of sunlight.
+            </p>
+            <ul class="stats" data-fade>
+              <li><b data-count="400">0</b><span>°C at the vent</span></li>
+              <li><b data-count="500">0</b><span>atmospheres of pressure</span></li>
+              <li><b data-count="2">0</b><span>metre tube worms</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · HADAL -->
+      <section class="ch ch--hadal" id="hadal" data-ch="4">
+        <div class="ch__inner ch__inner--bottom">
+          <div class="panel panel--final">
+            <p class="panel__meta mono" data-fade><span class="panel__num">05</span><span class="panel__rule"></span>Hadal Zone · 10,935 m</p>
+            <h2 class="panel__title panel__title--final" data-split>You are <em>not alone.</em></h2>
+            <p class="panel__body" data-fade>It has been watching your light since two hundred metres.</p>
+            <div class="cta" data-fade>
+              <button class="btn js-surface" type="button" data-cursor="Ascend" data-magnetic>
+                <span>Return to the surface</span><span class="btn__icon">↑</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
